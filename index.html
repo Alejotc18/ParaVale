@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Las pistas de Vale</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--red:#b4202f;--red-d:#8a1423;--snow:#fff8ec;--snow-d:#ead9c4;--pine:#1f6b46;--pine-d:#144d32;--gold:#ffcf5c;--ink:#43201c;--pink:#ffb7c5;
+--t:"Mountains of Christmas","Gochi Hand",cursive;--h:"Gochi Hand","Segoe Print",cursive}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--snow);color:var(--ink);font:500 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:var(--t);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+svg{display:block;width:100%;height:auto;overflow:visible}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:10px}
+[hidden]{display:none!important}
+.btn{background:var(--red);color:#fff;border:0;border-radius:99px;padding:12px 24px;min-height:48px;font-weight:800;box-shadow:0 4px 0 var(--red-d)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red-d)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#scene{position:relative;min-height:100svh;background:linear-gradient(var(--red-d),var(--red) 60%);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+#scene header{position:relative;z-index:3;text-align:center;color:var(--snow);padding:clamp(28px,6vh,60px) 20px 0}
+#scene h1{font-size:clamp(40px,8vw,68px)}
+#scene header p{margin:10px auto 0;max-width:34ch;font-size:18px}
+#moon{position:absolute;width:clamp(240px,48vw,460px);aspect-ratio:1;border-radius:50%;background:#c93a45;left:50%;bottom:150px;transform:translateX(-50%)}
+#hill{position:absolute;left:0;bottom:0;width:100%;height:270px}
+#stage{position:relative;z-index:2;width:min(100%,820px);margin:0 auto;height:clamp(420px,60svh,560px)}
+#tree{position:absolute;bottom:128px;left:50%;height:calc(100% - 140px);aspect-ratio:240/300;transform:translateX(-50%)}
+#tree svg{height:100%}
+.bulb{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+#star{transition:transform .8s cubic-bezier(.3,1.6,.5,1);transform-origin:120px 24px}
+.done #star{transform:scale(1.7)}
+.cow{position:absolute;bottom:136px;width:clamp(116px,25%,190px);background:none;border:0;padding:0;z-index:2}
+.cow:nth-of-type(1){left:1%;--a:#ffd34f;--b:#e8ae2b}.cow:nth-of-type(2){right:1%;--a:#ff9dbb;--b:#e97a9f}.cow:nth-of-type(1) .flor{display:none}
+.cow span{position:absolute;bottom:102%;left:50%;transform:translateX(-50%) scale(0);background:var(--snow);color:var(--red-d);font:22px/1.1 var(--h);padding:8px 14px;border-radius:16px;width:max-content;max-width:170px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.cow:nth-of-type(1) span{left:0;transform:scale(0);transform-origin:30% 100%}.cow:nth-of-type(2) span{left:auto;right:0;transform:scale(0);transform-origin:70% 100%}
+.cow.say span{transform:scale(1)!important}
+.cow.say svg{animation:hop .5s}
+@keyframes hop{40%{transform:translateY(-18px) rotate(3deg)}}
+#gifts{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:clamp(8px,4vw,44px);padding:0 12px;z-index:3}
+.gift{background:none;border:0;padding:0;width:clamp(96px,29%,150px);font-weight:800;font-size:15px;line-height:1.2}
+.gift svg{margin-bottom:8px;animation:wig 4s ease-in-out infinite}
+.gift:nth-child(2) svg{animation-delay:.6s}.gift:nth-child(3) svg{animation-delay:1.2s}
+@keyframes wig{0%,80%,100%{transform:none}85%{transform:rotate(-5deg)}90%{transform:rotate(5deg)}95%{transform:rotate(-3deg)}}
+.lid{transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-origin:20px 50px}
+.gift.open .lid{transform:rotate(-16deg) translateY(-10px)}
+.gift.open svg{animation:none}
+.flake{position:absolute;top:-12px;border-radius:50%;background:var(--snow);animation:fall linear infinite;z-index:1}
+@keyframes fall{to{transform:translate(40px,110vh)}}
+</style>
+<section id="scene">
+  <header>
+    <h1>Vale, aquí hay tres regalos escondidos</h1>
+    <p>Tócalos y habla con el pingüino Alejo. Tienes que sacarle qué son y cuándo llegan.</p>
+  </header>
+  <div id="moon"></div>
+  <svg id="hill" viewBox="0 0 1000 270" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70Q220 0 480 60T1000 40V270H0z" fill="#ead9c4"/><path d="M0 130Q300 60 620 115T1000 100V270H0z" fill="#fff8ec"/></svg>
+  <div id="stage">
+    <div id="tree"><svg viewBox="0 0 240 300" aria-hidden="true">
+      <ellipse cx="120" cy="292" rx="92" ry="9" fill="#d9c3a8"/><path d="M104 250h32v42h-32z" fill="#7a4527"/><path d="M122 250h14v42h-14z" fill="#5d321b"/>
+      <path d="M120 130Q160 200 226 246Q196 266 168 254Q146 274 120 260Q94 274 72 254Q44 266 14 246Q80 200 120 130z" fill="#1f6b46"/>
+      <path d="M120 130Q160 200 226 246Q196 266 168 254Q146 274 120 260z" fill="#144d32"/>
+      <path d="M120 76Q152 140 200 180Q176 196 156 186Q138 202 120 192Q102 202 84 186Q64 196 40 180Q88 140 120 76z" fill="#2a8357"/>
+      <path d="M120 76Q152 140 200 180Q176 196 156 186Q138 202 120 192z" fill="#1b5f3e"/>
+      <path d="M120 24Q142 80 176 114Q156 128 142 120Q132 132 120 126Q108 132 98 120Q84 128 64 114Q98 80 120 24z" fill="#369a68"/>
+      <path d="M120 24Q142 80 176 114Q156 128 142 120Q132 132 120 126z" fill="#237349"/>
+      <path d="M84 96Q120 116 152 82M62 164Q120 190 176 146M40 232Q120 256 200 212" fill="none" stroke="#ffcf5c" stroke-width="2"/>
+      <g id="bulbs"></g>
+      <path id="star" d="M120 2l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#ffcf5c"/>
+    </svg></div>
+    <button class="cow" type="button" aria-label="Pingüino Alejo"></button>
+    <button class="cow" type="button" aria-label="Pingüina Vale"></button>
+    <div id="gifts"></div>
+  </div>
+</section>
+
+<style>
+body.pre{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:20;overflow:hidden;background:linear-gradient(#1b1f4b,#4a3f7d 62%,#8d6a9f);color:#fff8ec;transition:transform .9s cubic-bezier(.7,0,.3,1)}
+#intro.out{transform:translateY(-100%)}
+#luna{position:absolute;width:clamp(90px,20vw,150px);aspect-ratio:1;border-radius:50%;background:#fff3cf;top:7%;right:9%}
+#suelo{position:absolute;left:0;bottom:0;width:100%;height:34%}
+#dice{position:absolute;top:22%;left:0;right:0;padding:0 24px;text-align:center;z-index:2}
+#dice h1{font-size:clamp(34px,7vw,56px);max-width:17ch;margin:0 auto;animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+#camino{position:absolute;left:0;right:0;bottom:17%;margin:0 auto;width:min(100%,900px);height:200px;--w:clamp(112px,27vw,170px)}
+.pi{position:absolute;bottom:0;width:var(--w)}
+#pa{left:calc(4% + (92% - 2*var(--w) + 4px)*var(--s,0)/5);transition:left .9s ease-in-out;z-index:2}
+#pv{right:4%}
+#pa.anda svg{animation:anda .3s ease-in-out 3}
+@keyframes anda{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+#sobre{position:absolute;right:-6%;bottom:16%;width:46%;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.llego #sobre{transform:scale(1) rotate(-6deg)}
+.junto #sobre{transform:scale(0)}
+.junto #pa{transform:translateX(9%) rotate(5deg)}.junto #pv{transform:translateX(-9%) rotate(-5deg)}.junto .pi{transition:transform .7s}
+#toca{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 16px;z-index:4}
+#toca .btn{font-size:18px}
+#papel{position:absolute;inset:0;z-index:6;background:rgba(20,18,55,.8);display:flex;padding:16px;overflow:auto}
+#papel>div{margin:auto;background:var(--snow);color:var(--ink);border-radius:22px;padding:clamp(24px,6vw,48px);max-width:600px;animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+#papel p{font:clamp(22px,3.6vw,26px)/1.35 var(--h);margin:0 0 14px}
+#papel h2{font-size:clamp(34px,8vw,48px);text-align:center;color:var(--red-d);margin-bottom:22px}
+#papel mark{background:var(--gold);color:inherit;border-radius:6px;padding:0 6px}
+#papel .btn{width:100%;margin-top:8px}
+.op{display:grid;gap:12px}.op .btn{margin:0!important}
+.btn.otro{background:#fff;color:var(--red-d);box-shadow:0 4px 0 var(--snow-d)}
+.co{position:absolute;z-index:5;width:28px;animation:sube 2.2s ease-out forwards;pointer-events:none}
+@keyframes sube{to{transform:translate(var(--dx),-52vh) scale(1.5);opacity:0}}
+.huye{position:fixed!important;z-index:9;margin:0!important;width:200px!important;padding-inline:8px!important;white-space:nowrap;touch-action:none;transition:left .28s cubic-bezier(.3,1.4,.5,1),top .28s cubic-bezier(.3,1.4,.5,1)}
+#burla{text-align:center;min-height:1.35em;margin:0 0 12px!important}
+.link{background:none;border:0;text-decoration:underline;min-height:44px;font-weight:700;color:var(--ink)}
+#releer{background:none;border:0;text-decoration:underline;min-height:44px}
+</style>
+<section id="intro" hidden>
+  <div id="luna"></div>
+  <svg id="suelo" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q260 0 520 50T1000 30V300H0z" fill="#cfc6e6"/><path d="M0 130Q320 70 640 115T1000 100V300H0z" fill="#fff8ec"/></svg>
+  <div id="dice" aria-live="polite"></div>
+  <div id="camino"><div id="pa" class="pi al"><svg id="sobre" viewBox="0 0 100 70" aria-hidden="true"><rect x="2" y="2" width="96" height="66" rx="6" fill="#fff8ec" stroke="#43201c" stroke-width="2.500"/><path d="M4 6l46 36L96 6" fill="none" stroke="#43201c" stroke-width="2.500"/><path d="M50 54C40 46 36 41 36 36c0-8 11-9 14-2 3-7 14-6 14 2 0 5-4 10-14 18z" fill="#b4202f"/></svg></div><div id="pv" class="pi va"></div></div>
+  <div id="toca"><button id="paso" class="btn" type="button"></button><button id="otro" class="link" type="button" hidden>Ver los regalos mientras tanto</button></div>
+  <div id="papel" hidden><div></div></div>
+</section>
+
+<template id="cow"><svg viewBox="0 0 200 190" aria-hidden="true">
+  <ellipse cx="100" cy="182" rx="62" ry="7" fill="#d9c3a8"/>
+  <path d="M58 178q4-16 20-14t18 14zM104 178q2-12 18-14t20 14z" fill="#f59a3c"/>
+  <path d="M46 108Q18 128 22 156Q40 154 56 136zM154 108Q182 128 178 156Q160 154 144 136z" fill="var(--b)"/>
+  <path d="M100 14C54 14 44 56 44 96C40 150 62 174 100 174S160 150 156 96C156 56 146 14 100 14z" fill="var(--a)"/>
+  <path d="M100 14C146 14 156 56 156 96C160 150 138 174 100 174C140 160 142 70 100 14z" fill="var(--b)"/>
+  <path d="M100 100C70 100 62 122 64 140C66 160 82 168 100 168S134 160 136 140C138 122 130 100 100 100z" fill="#fffdf9"/>
+  <path d="M100 52C88 38 62 42 60 64C58 86 80 98 100 98S142 86 140 64C138 42 112 38 100 52z" fill="#fffdf9"/>
+  <circle cx="82" cy="64" r="7" fill="#2a2321"/><circle cx="118" cy="64" r="7" fill="#2a2321"/><circle cx="84.500" cy="61" r="2.400" fill="#fff"/><circle cx="120.500" cy="61" r="2.400" fill="#fff"/>
+  <ellipse cx="72" cy="78" rx="7" ry="4" fill="#ffb7c5"/><ellipse cx="128" cy="78" rx="7" ry="4" fill="#ffb7c5"/>
+  <path d="M90 74q10-7 20 0l-10 11z" fill="#f59a3c"/>
+  <path d="M136 112l22-6 8 42-20 4z" fill="#144d32"/><path d="M42 92Q100 118 158 92L162 116Q100 148 38 116z" fill="#1f6b46"/>
+  <path id="sc" d="M44 113Q100 138 156 113" fill="none"/><text text-anchor="middle" fill="#fff8ec" font-family="Nunito,sans-serif" font-weight="800" font-size="23"><textPath startOffset="50%"></textPath></text>
+  <path d="M60 32Q74-14 122-12Q146-6 156 22Q138 10 128 10Q138 22 140 32z" fill="#e23b4a"/>
+  <circle cx="157" cy="26" r="11" fill="#fff"/><rect x="52" y="25" width="96" height="17" rx="8.500" fill="#fff"/>
+  <g class="flor"><g fill="#fff"><circle cx="66" cy="22" r="7"/><circle cx="55" cy="30" r="7"/><circle cx="59" cy="43" r="7"/><circle cx="73" cy="43" r="7"/><circle cx="77" cy="30" r="7"/></g><g fill="#ff6f9c"><circle cx="66" cy="24" r="5.500"/><circle cx="57" cy="31" r="5.500"/><circle cx="60" cy="41" r="5.500"/><circle cx="72" cy="41" r="5.500"/><circle cx="75" cy="31" r="5.500"/></g><circle cx="66" cy="33" r="5" fill="#ffcf5c"/></g>
+</svg></template>
+
+<style>
+#end{padding:clamp(36px,7vw,80px) 20px clamp(56px,8vw,96px);display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+#bar{display:flex;gap:10px}#bar i{width:44px;height:12px;border-radius:9px;background:var(--snow-d)}#bar i.on{background:var(--pine)}
+#count{margin:0;font-weight:700}
+#letter{background:var(--pine);color:var(--snow);border-radius:26px;padding:clamp(28px,6vw,56px);max-width:680px;box-shadow:0 8px 0 var(--pine-d)}
+#letter h2{font-size:clamp(34px,6vw,48px)}
+#letter p{font:clamp(22px,3.600vw,26px)/1.35 var(--h);margin:16px 0 0}
+</style>
+<section id="end">
+  <div id="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p id="count" aria-live="polite">Destapa todas las pistas de los tres regalos y se abre una carta.</p>
+  <div id="letter" hidden>
+   <div id="lsi">
+    <h2>Feliz Navidad, mi corazoncito de melón</h2>
+    <p>Te debía 3 regalos, y pues lo bueno se hace esperar. Dártelos todos de una era muy fácil.</p>
+    <p>Así que ya sabes, uno llega ahorita y dos el otro año, porque yo ya tengo planes contigo para el próximo año y los que faltan, amor mío.</p>
+    <p>Te amo muchooo. Alejo</p>
+   </div>
+   <div id="lno">
+    <h2>Feliz Navidad, Vale</h2>
+    <p>Te debía 3 regalos, y pues lo bueno se hace esperar. Uno llega ahorita y dos el otro año.</p>
+    <p>Son tuyos sin afán y sin condiciones. Lo otro lo hablamos con calma, cuando tú quieras.</p>
+    <p>Con todo mi cariño, Alejo</p>
+   </div>
+  </div>
+  <button id="releer" type="button">Volver a leer la carta de Alejo</button>
+</section>
+
+<style>
+dialog{border:0;padding:0;background:var(--pink);color:var(--ink);border-radius:26px;width:min(600px,calc(100% - 20px));height:min(780px,calc(100dvh - 20px));max-height:none;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
+dialog::backdrop{background:rgba(60,8,16,.72)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+#top{padding:14px 70px 14px 16px;display:flex;gap:12px;align-items:center;position:relative}
+#face{flex:none;width:58px}
+#top h2{font-size:32px}#top p{margin:2px 0 0;font-size:15px;line-height:1.3}
+#x{position:absolute;top:16px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--snow);color:var(--ink);font-weight:800;font-size:20px}
+#log{flex:1;min-height:0;background:var(--snow);padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+#log>div{display:flex;gap:8px;align-items:flex-end;max-width:92%}
+#log .new{animation:pop .3s cubic-bezier(.3,1.5,.5,1)}
+#log .me{align-self:flex-end;flex-direction:row-reverse}
+#log svg{width:46px;flex:none}
+#log span{background:#fff;border-radius:18px 18px 18px 4px;padding:10px 14px;font:22px/1.2 var(--h);overflow-wrap:anywhere}
+#log b{display:block;font:800 14px/1.4 Nunito,sans-serif;color:var(--red-d)}
+#log .me span{background:var(--pine);color:#fff;border-radius:18px 18px 4px 18px}
+#log .ex span{background:var(--gold)}#log .ex b{color:var(--ink)}
+.al{--a:#ffd34f;--b:#e8ae2b}.va{--a:#ff9dbb;--b:#e97a9f}.al .flor{display:none}
+.dots{display:flex;gap:5px;padding:14px 16px!important}
+.dots i{width:9px;height:9px;border-radius:50%;background:#c9a98f;animation:dot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{40%{transform:translateY(-6px)}}
+#act{padding:12px 14px 14px;display:grid;gap:10px}
+#left{margin:0;font-weight:800;font-size:15px}
+#qs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+#qs button{flex:none;border:2px solid var(--red-d);background:transparent;color:var(--red-d);border-radius:99px;min-height:44px;padding:6px 14px;font-weight:700;font-size:15px}
+#qs button:disabled{opacity:.45;cursor:default}#qs button.used{text-decoration:line-through}
+#form{display:flex;gap:8px}
+#guess{flex:1;height:48px;border:0;border-radius:14px;padding:0 14px;background:#fff;font-size:17px}
+#form .btn{padding:10px 18px}
+@media(min-width:600px){#qs{flex-wrap:wrap}}
+</style>
+<dialog id="d" aria-labelledby="dt">
+  <div id="top"><div id="face" class="al"></div><div><h2 id="dt"></h2><p id="ds"></p></div><button id="x" type="button" aria-label="Cerrar">✕</button></div>
+  <div id="log" role="log" tabindex="0" aria-label="Charla con el pingüino Alejo"></div>
+  <div id="act">
+    <button id="next" class="btn" type="button"></button>
+    <p id="left" aria-live="polite"></p>
+    <div id="qs"></div>
+    <form id="form"><input id="guess" maxlength="80" autocomplete="off" aria-label="Escríbele al pingüino Alejo" placeholder="Yo digo que es…"><button class="btn">Enviar</button></form>
+  </div>
+</dialog>
+
+<style>
+/* iPad */
+@media(min-width:700px) and (min-height:850px){
+ #dice h1{font-size:64px}#camino{--w:210px;height:220px}#toca .btn{font-size:21px;padding:16px 32px}
+ #papel>div{max-width:680px}#papel p{font-size:28px}#papel .btn{font-size:19px;min-height:58px}#papel .huye{font-size:18px}
+ #scene header p{font-size:21px}#stage{width:min(100%,960px);height:clamp(560px,64svh,820px)}
+ .cow{width:220px;bottom:180px}#tree{bottom:172px;height:calc(100% - 190px)}#moon{bottom:200px}#hill{height:330px}.gift{width:190px;font-size:19px}
+ dialog{width:min(700px,calc(100% - 60px));height:min(960px,calc(100dvh - 60px))}#log span{font-size:26px}#log svg{width:56px}#qs button{font-size:17px}
+}
+/* celular acostado */
+@media(max-height:520px){
+ #dice{top:7%}#dice h1{font-size:30px;max-width:none}#luna{width:56px;top:5%;right:3%}#camino{--w:128px;bottom:21%}#toca{flex-direction:row;justify-content:center;bottom:12px}
+ dialog{width:min(760px,calc(100% - 20px));height:calc(100dvh - 12px)}#top{padding:5px 64px 5px 12px}#face{width:38px}#top h2{font-size:24px}#top p{display:none}#x{top:2px;width:40px;height:40px}
+ #log{padding:10px}#log span{font-size:20px}#act{grid-template-columns:auto minmax(0,1fr);gap:6px 10px;padding:6px 12px 8px;align-items:center}
+ #next{min-height:40px;padding:6px 14px;font-size:15px}#qs,#form{grid-column:1/-1}#qs{flex-wrap:nowrap}#qs button{min-height:36px;padding:4px 12px}#guess{height:42px}#form .btn{min-height:42px;padding:6px 16px}
+}
+</style>
+<script>
+{
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+/* ===== TEXTOS: aquí se cambian las pistas ===== */
+const G=[
+ {t:"Navidad",s:"Para la época de luces, buñuelos y novenas.",c:"#e23b4a",d:"#a81c2c",r:"#1f6b46",
+  p:["No puede ser otra cosa, llega en épocas verdes y rojas y parece que le hubiera caído un helado de vainilla encima.","No pesa casi nada, nunca se queja y le gusta más la calle que la casa.","Alegrosita ya pensó si va a tener que compartir su puesto."],
+  w:"Sé que pensaste que era hoy… pues nop. Llega cuando las luces sigan prendidas y el año ya esté empacando maletas."},
+ {t:"El día 14",s:"Por el 14 de noviembre y el 14 de diciembre.",c:"#1f6b46",d:"#144d32",r:"#ffcf5c",
+  p:["Es más viejo que nuestros papás y sigue igualito.","Nunca ha dicho una palabra, pero se le entiende todo lo que piensa.","Su mejor amigo es chiquitico y vuela todo torcido."],
+  w:"Cuando estrenemos calendario. Un día cualquiera, de esos en los que no te esperas nada."},
+ {t:"07/11/2025",s:"Por un año entero desde que apareciste y me hiciste la vida más felizz.",c:"#ffcf5c",d:"#dba32c",r:"#b4202f",ink:"#43201c",
+  p:["No pesa, no ocupa espacio y no hay cajita que le quede buena.","Primero lo ves tú solita y después lo vivimos los dos.","Lleva saco, y sí, puede ser el mío. Con eso ya te dije mucho."],
+  w:"También el otro año, pero de noche. Ni un minuto antes."}
+];
+/* Entrada y carta */
+const PASOS=[
+ ["Vale, antes de los regalos te tengo que decir algo","Toca para que Alejo camine"],
+ ["Hace unos meses nos dimos un tiempo","Otro pasito"],
+ ["Y pues cada uno cogió para su lado","Otro pasito"],
+ ["Pero yo nunca te dije esto como se debe","Otro pasito"],
+ ["Así que vine caminando hasta acá, con este frío","Ya casi llega"],
+ ["Te traje una carta","Abrir la carta"]];
+const CARTA=`<p>Vale,</p>
+<p>Hace unos meses nos dimos un tiempo y terminamos, y yo nunca te dije lo que sentía como debía ser.</p>
+<p>En ese tiempo entendí que lo que en realidad quiero es a ti. Nada de tiempo, nada de estar sobrepensando todo solito, eso no lo quiero. Siempre y cuando esté a tu lado, todo irá bien.</p>
+<p>También entendí que la falta que me haces no se compara a nada, y que ningún tiempo la arregla. Es algo que arreglaremos los 2 hablando, como siempre lo hemos hecho desde hace 6 meses que empezó esta linda historia, que lo último que quiero es que se termine.</p>
+<p>Eyyy y pilasss, tampoco quiero volver como si nada hubiera pasado. Quiero que volvamos siendo mejores, siendo personas distintas que manejan las situaciones de una manera diferente, para hoy y para este año nuevo que se viene.</p>
+<p>Y Vale, si no estás segura no me tienes que responder ya. Los regalos de todas maneras serán tuyos, digas lo que digas. Pero no quería terminar el año sin decírtelo como a mí me gusta hacerlooo, superrr bonitooo.</p>
+<p>Y ya quiero que me dejes de decir bro y ex :(</p>
+<p>Con cariño y mucho amor,<br>tu Alejito</p>`;
+const RSI="¡Síííí! Ahora sí, feliz Navidad",RHABLA="Listo, hablémoslo en personita. Yo te escucho",RTIEMPO="Tómate el que necesites, aquí voy a estar";
+/* lo que sale cada vez que se escapa el botón; al final se deja coger */
+const HUYE=["Uy, se te escapó","Jajaja casi","Más rápido, vidaa","Ese botón como que no quiere","Ya se está cansando","Bueno ya, me rindo. Te lo ganaste"];
+const HEAT=["Pista fría","Pista tibia","Pista caliente"];
+/* Preguntas y lo que responde el pingüino, en orden: Navidad, El día 14, 07/11/2025 */
+const Q=[
+ ["¿Cabe en mi cama?",["Cabe, y te sobra toda la cama.","Sí, y seguro ahí va a terminar.","Nop, ni intentándolo."]],
+ ["¿Se puede abrazar?",["Abrazar abrazar, no sé. Apretar sí.","Sí, todo lo que quieras.","A él no, a mí sí."]],
+ ["¿Se come?",["Ni se te ocurra.","No, pero a él sí que le gusta comer.","Una partecita sí."]],
+ ["¿Lo puedo sacar a la calle?",["Para eso nació.","Sí, aunque te van a mirar raro.","Al revés, él te saca a ti."]],
+ ["¿De qué color es?",["De varios, pero ninguno escandaloso.","De poquitos, no gastaron mucha pintura.","Depende de la hora."]],
+ ["¿Hay más como ese?",["Sí, pero ninguno va a ser tuyo como este.","Uff, lo conocen en todo el mundo.","Nop, ese lo hicieron solo para ti."]],
+ ["¿Necesita pilas?",["Nop, funciona solito.","Nop, aunque vive cansado.","Digamos que algo sí tiene que estar cargado."]],
+ ["¿Fue muy caro?",["Eso no se pregunta jajaja. Y sí, te la conté como pregunta.","Eso no se pregunta jajaja. Y sí, te la conté como pregunta.","Eso no se pregunta jajaja. Y sí, te la conté como pregunta."]]
+];
+const EXTRA=["Bueno, te suelto una extra. Si se te cae en la nieve, no lo vuelves a encontrar.","Bueno, te suelto una extra. Le encanta imaginarse que es otra persona.","Bueno, te suelto una extra. Vas a mirar para arriba y también para abajo."];
+const HOLA=["De este no te voy a decir casi nada. Pregunta a ver.","Ay, este me encanta. Pregunta, pero no te emociones.","Este es el que más nervios me da. Pregunta con cuidado."];
+/* Banco de palabras. Nunca confirma ni niega, y no dice cuáles son las de verdad */
+const BANCO=[
+ ["conejo conejito conejita coneja oso osito osita vaca vaquita perro perrito gato gatito pinguino pinguinito pato panda peluche peluchito muneco animal animalito alegrosita canelita snoopy woodstock liebre felpa peludo peluda pelo beagle charlie brown caricatura personaje stitch kitty",["Un animalito… tal vez. Tal vez no.","Mmm, puede ser. Hay muchos bichitos en el mundo.","Tal vez, pero no me mires así que me pongo nervioso."]],
+ ["mario hernandez velez totto pandora swarovski zara bershka adidas nike miniso sephora marca",["Uy, de marca y todo. Puede ser.","Tal vez. Qué elegancia la tuya.","Puede ser, yo de marcas solo sé de pescado."]],
+ ["llavero bolso cartera billetera collar cadena anillo aretes pulsera reloj accesorio colgante dije charm llaves maleta gafas",["Tal vez. A ti todo se te ve lindo.","Puede ser, puede ser. O puede que no.","Mmm, no te digo ni sí ni no."]],
+ ["saco chaqueta camiseta camisa pijama tenis zapatos medias gorro bufanda vestido ropa cobija",["Tal vez. Frío sí está haciendo.","Puede ser, pero mi saco ya lo tienes tú.","Mmm, tal vez. ¿Y si no?"]],
+ ["cena comida comer restaurante rooftop terraza sky quince bar cine teatro concierto viaje hotel paseo salida cita plan mirador piscina picnic azotea terraza edificio altura vista bogota coctel cocteles trago almuerzo desayuno cafe postre baile fiesta",["Un plancito… tal vez.","Puede ser. Contigo cualquier plan sirve.","Mmm, tal vez. ¿Me estás invitando?"]],
+ ["pagina web link video foto fotos album carta cuadro tarjeta libro juego invitacion sorpresa digital internet virtual cancion playlist",["Puede ser. Yo soy muy detallista.","Tal vez, tal vez. Suena a algo que yo haría.","Mmm, no te voy a decir."]],
+ ["perfume maquillaje labial crema flores rosas tulipanes ramo chocolate chocolates dulces torta galletas vela lego",["Mmm, tal vez. Huele a que estás adivinando al azar.","Puede ser. Rico, ¿no?","Tal vez, pero no te me emociones."]]
+];
+/* Cuando escribe algo que no está en el banco */
+const LEJOS=["Nooo, no es por ahí.","Tu adivinanzaaa está lejooos.","Frío, frío, friísimo. Y eso te lo dice un pingüino.","Uy no, te fuiste para otro lado jajaja.","¿De dónde sacaste eso jajaja? Nada que ver.","Lejos, lejos. Así como de aquí al Polo Sur.","Mmm no, pero me encantó la imaginación.","Ni cerquita, amor. Vuelve a leer las pistas.","Jajaja no. Dale otra vez, yo te espero.","Por ahí no es, devuélvete y coge por la otra."];
+const MOO=[["¡Cuac! Te amo muchooo.","Yo sí sé qué hay en las cajas, jiji.","Uno de los tres me está mirando feo."],["¡Dime ya qué es!","Alejooo, dame otra pista.","¿Cómo así que hasta el otro año?"]];
+/* Cuando se estresa, se rinde, suplica… (se revisa sin tildes ni letras repetidas) */
+const ANIMO=[
+ [/\b(no se|nose|ni idea|no tengo idea|no entiendo|no caigo|quien sabe)\b/,["¿Cómo que no sabes jajaja? Y eso que eres la inteligente de la relación.","Yo tampoco sabría, pero es que yo soy un pingüino. ¿Tu excusa cuál es?","No seeee, dice. Respira, toma agüita y vuelve a intentar.","Jajaja qué cara estás haciendo. Se te ve divina, sigue."]],
+ [/me rindo|ya no mas|no puedo|no quiero|imposible|dificil|paila|muy dura|no me sale/,["¿Rendirte? Si llevas como dos minutos jajaja.","Aquí no aceptamos renuncias, vuelve a tu puesto.","Listo, entonces me quedo yo con el regalo.","Difícil es estar en la nieve sin medias, y aquí me tienes."]],
+ [/estres|rabia|enoj|brava|aburr|desesper|odio|\b(ash|ush|agh|jum|grr?|ay|uy)\b|dios/,["Uyyy, se nos estresó la niña jajaja.","Calma, calma, que te salen arruguitas.","Te estoy viendo la trompita desde aquí jajaja.","Respira conmigo. Inhala, exhala, y sigue adivinando."]],
+ [/adivin|acert|si o no|\bcierto\b|verdad|es eso|correcto/,["¿Que si adivinaste? Jajaja, buen intento.","No te digo ni sí ni no, me quitan los pescaditos.","Tu cara de ilusión me da pesar, pero no te digo."]],
+ [/\b(dime|dimelo|diga|digame|cuentame|dame|ayuda|ayudame|pista|porfa|porfis|porfi|por favor|plis|please)\b/,["Con esa carita casi caigo. Casi.","Ruega más bonito, a ver.","Un besito para Alejo el de verdad y lo pensamos.","Nop. Pero qué lindo cuando pides las cosas jajaja."]],
+ [/te amo|te adoro|te quiero|mi amor|\bamor\b|bebe|mi vida|hermos|\blindo\b/,["Yo también te amo muchooo, pero igual no te digo.","Uy, soborno emocional. Está funcionando poquito.","Me derrites, y eso en un pingüino es peligroso."]],
+ [/\b(tonto|bobo|feo|malo|grosero|canson|tramposo|menso|odioso|cruel)\b/,["Groserita. Y yo que te traje regalos.","Le voy a contar al Alejo de verdad, vas a ver.","Bobo pero sé qué hay en la caja y tú no jajaja."]],
+ [/(ja){2}|jaj|jej|jsj|\bxd\b/,["Ríete, ríete, que igual no sabes qué es.","Jajaja yo también me río, pero de ti.","¿De qué te ríes si vas perdiendo?"]],
+ [/\b(hola|holi|buenas)\b/,["Holiii. Menos saludo y más adivinar.","Hola, preciosa. No te voy a decir nada."]],
+ [/\b(cuando|cuanto|donde|quien)\b/,["Esa pregunta no está en la lista, tramposita.","Jajaja no, no. Las preguntas son las de los botones.","Mira, un pajarito. ¿Qué me decías?"]]
+];
+const BURLA=["Ya llevas 5 intentos, por si no estabas contando. Yo sí jajaja.","10 intentos. Le voy a decir al Alejo de verdad que te traiga un tintico.","15 intentos. A este paso adivinas en Semana Santa.","Yo ya me sé tu teclado de memoria. Dale, sin miedo."];
+const PIDE=["Dame otra pista","Dame la más caliente"];
+/* ===== fin de textos ===== */
+
+const KEY="pistas-vale-2";let S={n:[0,0,0],g:["","",""],q:[[],[],[]],c:[[],[],[]],t:[0,0,0],k:0,f:0,r:""};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.c)S={...S,...o}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const B=[[90,99],[120,103],[146,88],[70,167],[100,176],[134,172],[166,153],[54,236],[88,243],[122,242],[156,233],[188,218]],C=["#ff6b6b","#ffe08a","#fff","#ffb7c5"];
+$("#bulbs").innerHTML=B.map(([x,y],i)=>`<circle class="bulb" cx="${x}" cy="${y+5}" r="6" fill="${C[i%4]}" style="animation-delay:${i*.3}s"/>`).join("");
+$("#gifts").innerHTML=G.map((g,i)=>`<button class="gift" type="button" data-i="${i}"><svg viewBox="0 0 140 136" aria-hidden="true"><ellipse cx="72" cy="130" rx="62" ry="6" fill="#ead9c4"/><path d="M18 54h104v74H18z" fill="${g.c}"/><path d="M88 54h34v74H88z" fill="${g.d}"/><path d="M60 54h20v74H60z" fill="${g.r}"/><g class="lid"><path d="M10 38h120v22H10z" fill="${g.c}"/><path d="M10 54h120v6H10z" fill="${g.d}"/><path d="M60 38h20v22H60z" fill="${g.r}"/><path d="M70 38C40 40 24 22 36 12S66 18 70 38C74 18 92 2 104 12S100 40 70 38z" fill="none" stroke="${g.r}" stroke-width="9" stroke-linejoin="round"/></g></svg>${g.t}</button>`).join("");
+all(".cow").forEach((b,i)=>{b.append($("#cow").content.cloneNode(true));b.querySelector("#sc").id="sc"+i;const tp=b.querySelector("textPath");tp.setAttribute("href","#sc"+i);tp.textContent=["Alejo","Vale"][i];const s=document.createElement("span");b.append(s);let k=0,t;
+ b.onclick=()=>{s.textContent=MOO[i][k++%3];b.classList.remove("say");void b.offsetWidth;b.classList.add("say");clearTimeout(t);t=setTimeout(()=>b.classList.remove("say"),2600)}});
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)for(let i=0;i<26;i++){const f=document.createElement("i"),z=3+Math.random()*6;f.className="flake";f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${8+Math.random()*9}s;animation-delay:-${Math.random()*16}s`;$("#scene").append(f)}
+
+let A=0,busy=0;
+function progress(){const ok=S.n.map(n=>n>=3),k=ok.filter(Boolean).length;
+ all("#bar i").forEach((e,i)=>e.classList.toggle("on",i<k));all(".gift").forEach((e,i)=>e.classList.toggle("open",S.n[i]>0));
+ $("#scene").classList.toggle("done",k===3);$("#letter").hidden=k<3;$("#lsi").hidden=S.r!=="si";$("#lno").hidden=S.r==="si";$("#releer").textContent=S.r==="hablar"?"Ya hablamos, volver con los pingüinos":"Volver a leer la carta de Alejo";
+ $("#count").textContent=k===3?"Ya tienes todas las pistas. Ahora te toca esperar.":k?`Llevas ${k} de 3 regalos investigados.`:"Sácale todas las pistas de los tres regalos y se abre una carta."}
+const plain=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
+const near=(a,b)=>b.length>4&&a.length>4&&lev(a,b)<=(b.length>6?2:1);
+function answer(t){const w=plain(t).split(/[^a-z0-9]+/).filter(Boolean),m=plain(t).replace(/(.)\1+/g,"$1");
+ const bank=f=>BANCO.find(([b])=>b.split(" ").some(x=>w.some(y=>f(y,x))));
+ const hit=bank((a,b)=>a===b)||ANIMO.find(([x])=>x.test(m))||bank(near),L=hit?hit[1]:LEJOS;return L[S.k++%L.length]}
+function face(v){const e=$("#cow").content.querySelector("svg").cloneNode(true);e.querySelectorAll("text,#sc").forEach(x=>x.remove());e.setAttribute("viewBox","34 -14 140 126");e.style.overflow="hidden";return e}
+function bubble([who,t,h]){const d=document.createElement("div"),p=document.createElement("span");d.className=who==="v"?"me va":who==="x"?"al ex":"al";
+ if(h){const b=document.createElement("b");b.textContent=h;p.append(b)}
+ if(t===null){p.className="dots";p.innerHTML="<i></i><i></i><i></i>"}else p.append(t);d.append(face(),p);return d}
+$("#face").append(face());
+$("#qs").innerHTML=Q.map((q,i)=>`<button type="button" data-q="${i}">${q[0]}</button>`).join("");
+const down=()=>{$("#log").scrollTop=1e6};
+function controls(){const n=3-S.q[A].length;
+ $("#next").hidden=S.n[A]>=3;$("#next").disabled=!!busy;$("#next").textContent=PIDE[S.n[A]-1]||"";
+ all("#qs button").forEach((b,i)=>{b.disabled=busy||n<1||S.q[A].includes(i);b.classList.toggle("used",S.q[A].includes(i))});$("#qs").hidden=n<1;
+ $("#left").textContent=n>1?`Te quedan ${n} preguntas, escógelas bien.`:n?"Te queda 1 pregunta. Úsala bien.":"Ya gastaste las preguntas, pero puedes seguir adivinando."}
+/* guarda todo de una y lo va mostrando como si estuviera escribiendo */
+function say(...m){S.c[A].push(...m);save();progress();const log=$("#log"),q=[...m],my=busy=Date.now()+Math.random();controls();
+ (function go(){if(busy!==my)return;if(!q.length){busy=0;controls();down();return}
+  const x=q.shift();if(x[0]==="v"){const e=bubble(x);e.classList.add("new");log.append(e);down();return go()}
+  const w=bubble(["a",null]);log.append(w);down();setTimeout(()=>{if(busy!==my)return;const e=bubble(x);e.classList.add("new");w.replaceWith(e);down();go()},850)})()}
+const clue=k=>["x",G[A].p[k],HEAT[k]];
+function show(i){A=i;busy=0;const g=G[i];$("#dt").textContent=g.t;$("#ds").textContent=g.s;$("#top").style.cssText=`background:${g.c};color:${g.ink||"#fff"}`;
+ $("#log").replaceChildren(...S.c[i].map(bubble));$("#guess").value=S.g[i]||"";$("#d").showModal();$("#log").focus({preventScroll:true});
+ if(!S.n[i]){S.n[i]=1;say(["a",HOLA[i]],clue(0))}else controls();down()}
+$("#gifts").onclick=e=>{const b=e.target.closest(".gift");if(b)show(+b.dataset.i)};
+$("#next").onclick=()=>{if(busy)return;const k=S.n[A]++;say(["v",PIDE[k-1]],clue(k),...(k===2?[["x",G[A].w,"¿Y cuándo llega?"]]:[]))};
+$("#qs").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled||busy)return;const q=+b.dataset.q;S.q[A].push(q);say(["v",Q[q][0]],["a",Q[q][1][A]],...(S.q[A].length===3?[["x",EXTRA[A],"Pista extra"]]:[]))};
+$("#guess").oninput=e=>{S.g[A]=e.target.value;save()};
+$("#form").onsubmit=e=>{e.preventDefault();const t=$("#guess").value.trim();if(!t||busy)return $("#guess").focus();$("#guess").value=S.g[A]="";const n=++S.t[A];
+ say(["v",t],["a",answer(t)],...(n%5?[]:[["a",BURLA[Math.min(n/5,4)-1]]]))};
+$("#x").onclick=()=>$("#d").close();
+$("#d").onclick=e=>{if(e.target===$("#d"))$("#d").close()};
+$("#d").addEventListener("close",()=>{busy=0;if(!S.f&&S.n.every(n=>n>=3)){S.f=1;save();$("#letter").scrollIntoView({behavior:"smooth",block:"center"})}});
+progress();
+/* entrada */
+let pas=0;
+const cuerpo=i=>{const e=$("#cow").content.querySelector("svg").cloneNode(true),t=e.querySelector("textPath");e.querySelector("#sc").id="in"+i;t.setAttribute("href","#in"+i);t.textContent=["Alejo","Vale"][i];return e};
+$("#pa").prepend(cuerpo(0));$("#pv").append(cuerpo(1));
+const nieve=[...document.querySelectorAll(".flake")].map(f=>f.cloneNode());nieve.forEach(f=>$("#intro").insertBefore(f,$("#dice")));
+const dice=t=>{const h=document.createElement("h1");h.textContent=t;$("#dice").replaceChildren(h)};
+function paso(){$("#camino").style.setProperty("--s",pas);dice(PASOS[pas][0]);$("#paso").textContent=PASOS[pas][1];$("#camino").classList.toggle("llego",pas===5);
+ $("#pa").classList.remove("anda");if(pas){void $("#pa").offsetWidth;$("#pa").classList.add("anda")}}
+function entrada(){pas=0;$("#camino").className="";$("#intro").hidden=false;$("#intro").classList.remove("out");document.body.classList.add("pre");$("#papel").hidden=true;$("#otro").hidden=true;$("#paso").onclick=sigue;paso()}
+function sigue(){if(pas<5){pas++;paso()}else papel(CARTA,"Seguir",pregunta)}
+function papel(h,b,f){const d=$("#papel>div");d.innerHTML=h;if(b){const x=document.createElement("button");x.className="btn";x.type="button";x.textContent=b;x.onclick=f;d.append(x)}$("#papel").hidden=false;$("#papel").scrollTop=0;d.style.animation="none";void d.offsetWidth;d.style.animation=""}
+const boton=(t,c,f)=>{const x=document.createElement("button");x.type="button";x.className=c;x.textContent=t;x.onclick=f;return x};
+function pregunta(){papel("<h2>¿Quieres que volvamos a ser novios?</h2><p id='burla' aria-live='polite'></p><div class='op'></div>");
+ const no=boton("Dame un tiempito","btn otro",()=>{if(n>=HUYE.length)responde("tiempo",RTIEMPO);else escapa()});let n=0,ult=0;
+ $("#papel .op").append(boton("Sí, volvamos, te amooo, me hiciste muchaaa falta, Alejito","btn",()=>responde("si",RSI)),boton("Hablémoslo primero","btn otro",()=>responde("hablar",RHABLA)),no);
+ function escapa(){if(n>=HUYE.length||Date.now()-ult<350)return;ult=Date.now();$("#burla").textContent=HUYE[n++];
+  if(n===HUYE.length){no.classList.remove("huye");no.style.left=no.style.top="";$("#papel .op").append(no);return}
+  const a=no.getBoundingClientRect();if(!no.classList.contains("huye")){no.style.left=a.left+"px";no.style.top=a.top+"px";no.classList.add("huye");$("#papel").append(no);void no.offsetWidth}
+  const w=200,h=a.height,q=[...document.querySelectorAll("#papel .op .btn")].map(e=>e.getBoundingClientRect());let x,y,k=0;
+  do{x=12+Math.random()*(innerWidth-w-24);y=12+Math.random()*(innerHeight-h-24);k++}
+  while(k<60&&(Math.hypot(x-a.left,y-a.top)<120||q.some(b=>x<b.right+8&&x+w>b.left-8&&y<b.bottom+8&&y+h>b.top-8)));
+  no.style.left=x+"px";no.style.top=y+"px"}
+ no.addEventListener("pointerdown",e=>{if(n<HUYE.length){e.preventDefault();escapa()}});
+ no.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&n)escapa()})}
+/* cuando ya hablaron en persona */
+function volvamos(){papel("<h2>¿Entonces qué, bonita?</h2><div class='op'></div>");$("#papel .op").append(boton("Sí, volvamos, te amooo","btn",()=>responde("si",RSI)),boton("Todavía estamos hablando","link",()=>{$("#papel").hidden=true}))}
+function responde(k,m){S.r=k;save();progress();$("#papel").hidden=true;$("#camino").classList.remove("llego");dice(m);$("#otro").hidden=k!=="hablar";
+ $("#paso").textContent=k==="hablar"?"Ya hablamos":"Vamos a los regalos";$("#paso").onclick=k==="hablar"?volvamos:fin;
+ if(k==="si"){$("#camino").classList.add("junto");for(let i=0;i<16;i++)setTimeout(()=>{const c=document.createElement("div");c.className="co";c.style.cssText=`left:${38+Math.random()*44}%;bottom:36%;--dx:${Math.random()*160-80}px`;c.innerHTML='<svg viewBox="0 0 100 92"><path d="M50 90C20 66 2 48 2 27C2 12 13 3 26 3C37 3 46 9 50 19C54 9 63 3 74 3C87 3 98 12 98 27C98 48 80 66 50 90Z" fill="'+["#ff6f9c","#ffb7c5","#e23b4a"][i%3]+'"/></svg>';$("#intro").append(c);setTimeout(()=>c.remove(),2300)},i*130)}}
+/* si dijo que hablaran, la página se abre donde quedaron */
+function espera(){entrada();pas=5;paso();responde("hablar",RHABLA)}
+$("#otro").onclick=()=>fin();
+function fin(){scrollTo(0,0);document.body.classList.remove("pre");$("#intro").classList.add("out");setTimeout(()=>$("#intro").hidden=true,950)}
+$("#releer").onclick=()=>S.r==="hablar"?espera():entrada();
+if(!S.r)entrada();else if(S.r==="hablar")espera();
+}
+</script>
+</body>
+</html>
